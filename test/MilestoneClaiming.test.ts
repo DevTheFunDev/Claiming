@@ -171,8 +171,11 @@ describe("MilestoneClaiming (TypeScript)", function () {
     const milestoneId = 1;
     const amount = ethers.parseEther("100");
     
-    // Create merkle tree with user1
-    const leaves = [createLeaf(user1.address, milestoneId, amount)];
+    // Create merkle tree with TWO users (so empty proof is truly invalid)
+    const leaves = [
+      createLeaf(user1.address, milestoneId, amount),
+      createLeaf(user2.address, milestoneId, ethers.parseEther("200"))
+    ];
     const tree = new MerkleTree(leaves, keccak256, { sortPairs: true });
     const merkleRoot = tree.getHexRoot();
     
