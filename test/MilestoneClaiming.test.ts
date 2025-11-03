@@ -79,6 +79,9 @@ describe("MilestoneClaiming (TypeScript)", function () {
     
     expect(await milestoneClaiming.adminWallet()).to.equal(user1.address);
 
+    // IMPORTANT: Restore original admin wallet for remaining tests!
+    await milestoneClaiming.setAdminWallet(adminWallet.address);
+
     // Rejects zero address
     await expect(
       milestoneClaiming.setAdminWallet(ethers.ZeroAddress)
@@ -219,6 +222,11 @@ describe("MilestoneClaiming (TypeScript)", function () {
     await expect(
       milestoneClaiming.connect(user1).claimMilestone(milestoneId, amount, proof)
     ).to.be.reverted;
+
+    // IMPORTANT: Restore approval for remaining tests!
+    await mockToken
+      .connect(adminWallet)
+      .approve(await milestoneClaiming.getAddress(), ethers.parseEther("10000000"));
   });
 
   it("getters: milestone root and claimed status", async function () {

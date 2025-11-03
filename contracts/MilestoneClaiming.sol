@@ -109,7 +109,7 @@ contract MilestoneClaiming is IMilestoneClaiming, Ownable, ReentrancyGuard {
         milestoneClaimed[milestoneId][msg.sender] = true;
 
         // Transfer tokens from owner to user using safeTransferFrom
-        rewardToken.safeTransferFrom(owner(), msg.sender, amount);
+        rewardToken.safeTransferFrom(adminWallet, msg.sender, amount);
 
         emit MilestoneClaimed(milestoneId, msg.sender, amount);
     }
